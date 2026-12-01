@@ -1,6 +1,6 @@
 # Big Data – Spark Training
 
-## Exercise 1: Change Second Stage to 5 Tasks
+## Exercise 1
 
 ### Q1. Updated Code (`spark-word-count.py`)
 ```python
@@ -30,7 +30,7 @@ if __name__ == "__main__":
 <img width="2877" height="987" alt="image" src="https://github.com/user-attachments/assets/855c594a-291e-4bf2-8507-69b374e1b07b" />
 
 
-## Exercise 1: Change Second Stage to 5 Tasks
+## Exercise 2
 ### Q1. Updated Code (`spark-word-count.py`)
 ```python
 import sys
@@ -63,3 +63,7 @@ if __name__ == "__main__":
 
 ### Q2. output of the number of words found
 <img width="1947" height="785" alt="image" src="https://github.com/user-attachments/assets/d3615c41-2ee1-4240-9eaa-d3631d91ddde" />
+
+## Exercise 3
+### Q1. DAG screenshot
+<img width="2849" height="1277" alt="image" src="https://github.com/user-attachments/assets/d6420c4a-ec45-42e6-9440-1ee978ed3ede" />
