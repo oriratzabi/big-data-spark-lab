@@ -19,7 +19,7 @@ if __name__ == "__main__":
              .map(lambda word: (word, 1)) \
              .reduceByKey(lambda a, b: a + b) \
              .filter(lambda x: len(x[0])>5)
-    # "takeOrdered" is an action. 
+    
     list = counts.takeOrdered(40, key = lambda x: -x[1])
     print("--------------------------------------------")
     print(*list, sep="\n")
@@ -53,7 +53,6 @@ if __name__ == "__main__":
 
     counts = word_counts.filter(lambda x: len(x[0]) > 5)
 
-    # "takeOrdered" is an action.
     top_words = counts.takeOrdered(40, key=lambda x: -x[1])
     print("--------------------------------------------")
     print(*top_words, sep="\n")
