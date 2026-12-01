@@ -97,3 +97,31 @@ if __name__ == "__main__":
 
 ###Q2. Output screenshot
 <img width="1933" height="817" alt="image" src="https://github.com/user-attachments/assets/d6267551-b36f-4bc8-9931-b34c8ce5fb08" />
+
+
+
+## Exercise 5
+### Q1. Updated Code (`count_words_in_line.py`)
+```python
+import sys
+from pyspark import SparkContext, SparkConf
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        print("Usage: count_words_in_line <input_folder>", file=sys.stderr)
+        sys.exit(-1)
+    conf = SparkConf().setAppName("count-words-in-line")
+    sc = SparkContext(conf=conf)
+    text_file = sc.textFile("s3a://" + sys.argv[1])
+
+    max_line = text_file.map(lambda line: (len(line.split()), line)) \
+               .reduce(lambda a, b: a if a[0] >= b[0] else b)
+
+    print("--------------------------------------------")
+    print("Max words in a line:", max_line[0])
+    print("Line:", max_line[1])
+    print("--------------------------------------------")
+```
+
+### Q2.Output screenshot
+<img width="1956" height="1127" alt="image" src="https://github.com/user-attachments/assets/53ab075c-7a30-4fdc-9db4-66251dbd6403" />
