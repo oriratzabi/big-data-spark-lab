@@ -61,9 +61,39 @@ if __name__ == "__main__":
     print("--------------------------------------------")
 ```
 
-### Q2. output of the number of words found
+### Q2. Output of the number of words found
 <img width="1947" height="785" alt="image" src="https://github.com/user-attachments/assets/d3615c41-2ee1-4240-9eaa-d3631d91ddde" />
+
 
 ## Exercise 3
 ### Q1. DAG screenshot
 <img width="2849" height="1277" alt="image" src="https://github.com/user-attachments/assets/d6420c4a-ec45-42e6-9440-1ee978ed3ede" />
+
+
+## Exercise 4
+### Q1. Updated Code (`spark-word-count.py`)
+```python
+import sys
+from pyspark import SparkContext, SparkConf
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        print("Usage: wordcount <input_folder>", file=sys.stderr)
+        sys.exit(-1)
+    conf = SparkConf().setAppName("python-longest-word")
+    sc = SparkContext(conf=conf)
+    text_file = sc.textFile("s3a://" + sys.argv[1])
+
+    longest_word = text_file.flatMap(lambda line: line.split()) \
+                   .map(lambda word: word.rstrip(".,")) \
+                   .filter(lambda word: word.isalpha()) \
+                   .reduce(lambda a, b: a if len(a) >= len(b) else b)
+
+    print("--------------------------------------------")
+    print("Longest word:", longest_word)
+    print("Length:", len(longest_word))
+    print("--------------------------------------------")
+```
+
+###Q2. Output screenshot
+<img width="1933" height="817" alt="image" src="https://github.com/user-attachments/assets/d6267551-b36f-4bc8-9931-b34c8ce5fb08" />
