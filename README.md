@@ -95,7 +95,7 @@ if __name__ == "__main__":
     print("--------------------------------------------")
 ```
 
-###Q2. Output screenshot
+### Q2. Output screenshot
 <img width="1933" height="817" alt="image" src="https://github.com/user-attachments/assets/d6267551-b36f-4bc8-9931-b34c8ce5fb08" />
 
 
@@ -123,5 +123,5 @@ if __name__ == "__main__":
     print("--------------------------------------------")
 ```
 
-### Q2.Output screenshot
+### Q2. Output screenshot
 <img width="1956" height="1127" alt="image" src="https://github.com/user-attachments/assets/53ab075c-7a30-4fdc-9db4-66251dbd6403" />
